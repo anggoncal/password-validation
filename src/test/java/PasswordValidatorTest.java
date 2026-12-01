@@ -197,4 +197,18 @@ class PasswordValidatorTest {
         boolean actual = PasswordValidator.isValid("PassWord123");
         assertEquals(expected, actual);
     }
+
+    //GENERATE SECURE PASSWORD TESTS
+    @Test
+    void generateRandomPassword_shouldReturnTrue_ForValidPasswordOfLength8() {
+        int expectedLength = 8;
+        String password = PasswordValidator.generateRandomPassword(expectedLength);
+
+        int actualLength = password.length();
+        assertEquals(expectedLength, actualLength);
+
+        boolean expectedValid = true;
+        boolean actualValid = PasswordValidator.isValid(password);
+        assertEquals(expectedValid, actualValid);
+    }
 }

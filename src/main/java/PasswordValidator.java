@@ -1,3 +1,4 @@
+import java.security.SecureRandom;
 import java.util.Locale;
 
 public class PasswordValidator {
@@ -73,5 +74,30 @@ public class PasswordValidator {
                 && PasswordValidator.containsUpperAndLower(password)
                 && PasswordValidator.containsSpecialChar(password)
                 && !PasswordValidator.isCommonPassword(password);
+    }
+
+    public static String generateRandomPassword(int length) {
+        if (length < 8) {
+            throw new IllegalArgumentException("Password length must be at least 8.");
+        }
+
+        SecureRandom random = new SecureRandom();
+        String allChars = "0123456789"
+                + "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                + "abcdefghijklmnopqrstuvwxyz"
+                + "!@$%&*?";
+
+        for (;;) {
+            String password = "";
+
+            for (int i = 0; i < length; i++) {
+                int index = random.nextInt(allChars.length());
+                password += allChars.charAt(index);
+            }
+
+            if (isValid(password)) {
+                return password;
+            }
+        }
     }
 }
