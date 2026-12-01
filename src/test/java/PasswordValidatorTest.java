@@ -1,4 +1,7 @@
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class PasswordValidatorTest {
@@ -210,5 +213,107 @@ class PasswordValidatorTest {
         boolean expectedValid = true;
         boolean actualValid = PasswordValidator.isValid(password);
         assertEquals(expectedValid, actualValid);
+    }
+
+    //PARAMETERIZED TESTS FOR MIN LENGTH
+    @ParameterizedTest
+    @ValueSource(strings = {"12345678", "123456789"})
+    void hasMinLength_shouldReturnTrue(String password) {
+        boolean expected = true;
+        boolean actual = PasswordValidator.hasMinLength(password, 8);
+        assertEquals(expected, actual);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"1234", "1234567"})
+    void hasMinLength_shouldReturnFalse(String password) {
+        boolean expected = false;
+        boolean actual = PasswordValidator.hasMinLength(password, 8);
+        assertEquals(expected, actual);
+    }
+
+    //PARAMETERIZED TESTS FOR CONTAINS DIGIT
+    @ParameterizedTest
+    @ValueSource(strings = {"12345678", "123456789"})
+    void containsDigit_shouldReturnTrue(String password) {
+        boolean expected = true;
+        boolean actual = PasswordValidator.containsDigit(password);
+        assertEquals(expected, actual);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"Qwertyasdf", "qwertycbhhj"})
+    void containsDigit_shouldReturnFalse(String password) {
+        boolean expected = false;
+        boolean actual = PasswordValidator.containsDigit(password);
+        assertEquals(expected, actual);
+    }
+
+    //PARAMETERIZED TESTS FOR UPPER AND LOWER CASE
+    @ParameterizedTest
+    @ValueSource(strings = {"Qwertyasdf", "qwerTycBhhj"})
+    void containsUpperAndLower_shouldReturnTrue(String password) {
+        boolean expected = true;
+        boolean actual = PasswordValidator.containsUpperAndLower(password);
+        assertEquals(expected, actual);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"qwertyasdf", "qwertycbhhj"})
+    void containsUpperAndLower_shouldReturnFalse(String password) {
+        boolean expected = false;
+        boolean actual = PasswordValidator.containsUpperAndLower(password);
+        assertEquals(expected, actual);
+    }
+
+    //PARAMETERIZED TESTS FOR IS COMMON PASSWORD
+    @ParameterizedTest
+    @ValueSource(strings = {"Password123", "ABCdef123"})
+    void isCommonPassword_shouldReturnTrue(String password) {
+        boolean expected = true;
+        boolean actual = PasswordValidator.isCommonPassword(password);
+        assertEquals(expected, actual);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"holaholahola", "adiosadiosadios"})
+    void isCommonPassword_shouldReturnFalse(String password) {
+        boolean expected = false;
+        boolean actual = PasswordValidator.isCommonPassword(password);
+        assertEquals(expected, actual);
+    }
+
+    //PARAMETERIZED TESTS FOR CONTAINS SPECIAL CHARACTER
+    @ParameterizedTest
+    @ValueSource(strings = {"Password123!!", "%ABCdef123*"})
+    void containsSpecialChar_shouldReturnTrue(String password) {
+        boolean expected = true;
+        boolean actual = PasswordValidator.containsSpecialChar(password);
+        assertEquals(expected, actual);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"Password123", "^ABCdef123#"})
+    void containsSpecialChar_shouldReturnFalse(String password) {
+        boolean expected = false;
+        boolean actual = PasswordValidator.containsSpecialChar(password);
+        assertEquals(expected, actual);
+    }
+
+    //PARAMETERIZED TESTS FOR IS VALID
+    @ParameterizedTest
+    @ValueSource(strings = {"HolaTengo23$", "@011226@Hello"})
+    void isValid_shouldReturnTrue(String password) {
+        boolean expected = true;
+        boolean actual = PasswordValidator.isValid(password);
+        assertEquals(expected, actual);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"buenosDias23", "hallo123%!@"})
+    void isValid_shouldReturnFalse(String password) {
+        boolean expected = false;
+        boolean actual = PasswordValidator.isValid(password);
+        assertEquals(expected, actual);
     }
 }
