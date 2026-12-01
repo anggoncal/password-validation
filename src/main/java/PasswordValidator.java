@@ -44,8 +44,8 @@ public class PasswordValidator {
         String[] commonPasswords = {"abcdef123", "12345678", "password", "password123", "qwerty123"};
         String normalized = password == null ? "" : password.trim().toLowerCase(Locale.ROOT);
 
-        for (int i = 0; i < commonPasswords.length; i++){
-            if (commonPasswords[i].equals(normalized)){
+        for (String commonPassword : commonPasswords) {
+            if (commonPassword.equals(normalized)) {
                 return true;
             }
         }
@@ -68,6 +68,10 @@ public class PasswordValidator {
     }
 
     public static boolean isValid(String password) {
-        return true;
+        return PasswordValidator.hasMinLength(password, 8)
+                && PasswordValidator.containsDigit(password)
+                && PasswordValidator.containsUpperAndLower(password)
+                && PasswordValidator.containsSpecialChar(password)
+                && !PasswordValidator.isCommonPassword(password);
     }
 }

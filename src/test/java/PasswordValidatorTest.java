@@ -141,7 +141,60 @@ class PasswordValidatorTest {
         assertEquals(expected, actual);
     }
 
+    //VALID PASSWORD
     @Test
-    void isValid() {
+    void isValid_shouldReturnTrue_UpperLowerDigitSpecialCharMinLengthNotCommonPassword() {
+        boolean expected = true;
+        boolean actual = PasswordValidator.isValid("Qwerty12345!");
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void isValid_shouldReturnTrue_UpperLowerDigitMoreThan1SpecialCharMinLengthNotCommonPassword() {
+        boolean expected = true;
+        boolean actual = PasswordValidator.isValid("Qwerty12345@$$!");
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void isValid_shouldReturnTrue_MoreThan1UpperLowerDigitSpecialCharMinLengthNotCommonPassword() {
+        boolean expected = true;
+        boolean actual = PasswordValidator.isValid("QwerTy12345!");
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void isValid_shouldReturnFalse_NoUpperLowerDigitSpecialCharMinLengthNotCommonPassword() {
+        boolean expected = false;
+        boolean actual = PasswordValidator.isValid("qwerty12345!");
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void isValid_shouldReturnFalse_UpperLowerNoDigitSpecialCharMinLengthNotCommonPassword() {
+        boolean expected = false;
+        boolean actual = PasswordValidator.isValid("qwertyqwerty!");
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void isValid_shouldReturnFalse_UpperLowerDigitNoSpecialCharMinLengthNotCommonPassword() {
+        boolean expected = false;
+        boolean actual = PasswordValidator.isValid("Qwerty12345");
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void isValid_shouldReturnFalse_UpperLowerDigitSpecialCharNoMinLengthNotCommonPassword() {
+        boolean expected = false;
+        boolean actual = PasswordValidator.isValid("Qw12!");
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void isValid_shouldReturnFalse_UpperLowerDigitSpecialCharMinLengthYesCommonPassword() {
+        boolean expected = false;
+        boolean actual = PasswordValidator.isValid("PassWord123");
+        assertEquals(expected, actual);
     }
 }
