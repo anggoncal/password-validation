@@ -54,8 +54,19 @@ class PasswordValidatorTest {
         assertEquals(expected, actual);
     }
 
+    //UPPER- AND LOWERCASE TEST
     @Test
-    void containsUpperAndLower() {
+    void containsUpperAndLower_shouldReturnTrue() {
+        boolean expected = true;
+        boolean actual = PasswordValidator.containsUpperAndLower("Qwerty12345");
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void containsUpperAndLower_shouldReturnFalse() {
+        boolean expected = false;
+        boolean actual = PasswordValidator.containsUpperAndLower("qwerty12345");
+        assertEquals(expected, actual);
     }
 
     @Test

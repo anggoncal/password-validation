@@ -23,7 +23,19 @@ public class PasswordValidator {
     }
 
     public static boolean containsUpperAndLower(String password){
-        return true;
+        char[] chars = password.toCharArray();
+        int upperCaseCount = 0;
+        int lowerCaseCount = 0;
+
+        for (char i : chars) {
+            if (Character.isUpperCase(i)) {
+                upperCaseCount++;
+            } else if (Character.isLowerCase(i)) {
+                lowerCaseCount++;
+            }
+        }
+
+        return upperCaseCount > 0 && lowerCaseCount > 0;
     }
 
     public static boolean isCommonPassword(String password){
