@@ -2,10 +2,36 @@ import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Scanner;
 
 public class PasswordValidator {
     static void main(String[] args) {
-        System.out.println("Hello World");
+        Scanner scanner = new Scanner(System.in);
+        int failedAttempts = 0;
+
+        while (true) {
+            System.out.print("Enter a password: ");
+            String password = scanner.nextLine();
+
+            List<String> errors = PasswordValidator.getValidationErrors(password);
+
+            if (errors.isEmpty()) {
+                System.out.println("Valid password.");
+                break;
+            }
+
+            System.out.println("Invalid password. Please try again.");
+            for (String error : errors) {
+                System.out.println(error);
+            }
+
+            failedAttempts++;
+            if (failedAttempts == 2) {
+                String suggestion = PasswordValidator.generateRandomPassword(8);
+                System.out.println("Suggested password: " + suggestion);
+            }
+        }
+        scanner.close();
     }
 
     public static boolean hasMinLength(String password, int minLength){
