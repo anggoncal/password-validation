@@ -1,4 +1,6 @@
 import java.security.SecureRandom;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 public class PasswordValidator {
@@ -99,5 +101,27 @@ public class PasswordValidator {
                 return password;
             }
         }
+    }
+
+    public static List<String> getValidationErrors(String password) {
+        List<String> errors = new ArrayList<>();
+
+        if(!hasMinLength(password, 8)){
+            errors.add("Password must have at least 8 characters.");
+        }
+        if(!containsDigit(password)){
+            errors.add("Password must contain at least 1 digit.");
+        }
+        if(!containsUpperAndLower(password)){
+            errors.add("Password must contain at least 1 uppercase and 1 lowercase.");
+        }
+        if(isCommonPassword(password)){
+            errors.add("Password is a common and insecure password.");
+        }
+        if(!containsSpecialChar(password)){
+            errors.add("Password must contain at least 1 special character from the following: !, @, $, %, &, *, ?.");
+        }
+
+        return errors;
     }
 }
