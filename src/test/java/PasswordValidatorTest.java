@@ -119,8 +119,26 @@ class PasswordValidatorTest {
         assertEquals(expected, actual);
     }
 
+    //SPECIAL CHARACTER TEST
     @Test
-    void containsSpecialChar() {
+    void containsSpecialChar_shouldReturnTrueForOneSpecialChar() {
+        boolean expected = true;
+        boolean actual = PasswordValidator.containsSpecialChar("Qwerty12345!");
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void containsSpecialChar_shouldReturnFalseForZeroSpecialChar() {
+        boolean expected = false;
+        boolean actual = PasswordValidator.containsSpecialChar("Qwerty12345");
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void containsSpecialChar_shouldReturnTrueForMoreThanOneSpecialChar() {
+        boolean expected = true;
+        boolean actual = PasswordValidator.containsSpecialChar("@Qwerty12345!");
+        assertEquals(expected, actual);
     }
 
     @Test

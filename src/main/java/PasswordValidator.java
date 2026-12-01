@@ -52,8 +52,19 @@ public class PasswordValidator {
         return false;
     }
 
-    public static boolean containsSpecialChar(String password, String allowed){
-        return true;
+    public static boolean containsSpecialChar(String password){
+        char[] specialChar = {'!', '@', '$', '%', '&', '*', '?'};
+        char[] chars = password.toCharArray();
+
+        for(char c : chars){
+            for(char c2 : specialChar){
+                if(c == c2){
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     public static boolean isValid(String password) {
