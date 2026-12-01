@@ -1,3 +1,5 @@
+import java.util.Locale;
+
 public class PasswordValidator {
     static void main(String[] args) {
         System.out.println("Hello World");
@@ -15,7 +17,7 @@ public class PasswordValidator {
     public static boolean containsDigit(String password){
         char[] chars = password.toCharArray();
         for (char i : chars) {
-            if (Character.isDigit(i)) {
+            if (i >= '0' && i <= '9') {
                 return true;
             }
         }
@@ -39,7 +41,15 @@ public class PasswordValidator {
     }
 
     public static boolean isCommonPassword(String password){
-        return true;
+        String[] commonPasswords = {"abcdef123", "12345678", "password", "password123", "qwerty123"};
+        String normalized = password == null ? "" : password.trim().toLowerCase(Locale.ROOT);
+
+        for (int i = 0; i < commonPasswords.length; i++){
+            if (commonPasswords[i].equals(normalized)){
+                return true;
+            }
+        }
+        return false;
     }
 
     public static boolean containsSpecialChar(String password, String allowed){

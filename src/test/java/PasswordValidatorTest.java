@@ -54,6 +54,20 @@ class PasswordValidatorTest {
         assertEquals(expected, actual);
     }
 
+    @Test
+    void containsDigit_shouldReturnTrueForOnlyDigits() {
+        boolean expected = true;
+        boolean actual = PasswordValidator.containsDigit("12345");
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void containsDigit_shouldIgnoreUnicodeDigit() {
+        boolean expected = false;
+        boolean actual = PasswordValidator.containsDigit("abc\u0663");
+        assertEquals(expected, actual);
+    }
+
     //UPPER- AND LOWERCASE TEST
     @Test
     void containsUpperAndLower_shouldReturnTrue() {
@@ -63,14 +77,46 @@ class PasswordValidatorTest {
     }
 
     @Test
-    void containsUpperAndLower_shouldReturnFalse() {
+    void containsUpperAndLower_shouldReturnFalseWhenOnlyLowerCase() {
         boolean expected = false;
         boolean actual = PasswordValidator.containsUpperAndLower("qwerty12345");
         assertEquals(expected, actual);
     }
 
     @Test
-    void isCommonPassword() {
+    void containsUpperAndLower_shouldReturnFalseWhenOnlyUpperCase() {
+        boolean expected = false;
+        boolean actual = PasswordValidator.containsUpperAndLower("QWERTY12345");
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void containsUpperAndLower_shouldReturnFalseWhenOnly1Character() {
+        boolean expected = false;
+        boolean actual = PasswordValidator.containsUpperAndLower("Q");
+        assertEquals(expected, actual);
+    }
+
+    //COMMON PASSWORD TESTS
+    @Test
+    void isCommonPassword_shouldReturnTrueForSamePassword() {
+        boolean expected = true;
+        boolean actual = PasswordValidator.isCommonPassword("password");
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void isCommonPassword_shouldReturnTrueForSamePasswordWithUppercase() {
+        boolean expected = true;
+        boolean actual = PasswordValidator.isCommonPassword("Password123");
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void isCommonPassword_shouldReturnFalseForDifferentPassword() {
+        boolean expected = false;
+        boolean actual = PasswordValidator.isCommonPassword("mynameis");
+        assertEquals(expected, actual);
     }
 
     @Test
