@@ -14,8 +14,8 @@ public class PasswordValidator {
 
     public static boolean containsDigit(String password){
         char[] chars = password.toCharArray();
-        for (int i = 0; i < chars.length; i++) {
-            if (Character.isDigit(chars[i])) {
+        for (char i : chars) {
+            if (Character.isDigit(i)) {
                 return true;
             }
         }
