@@ -13,7 +13,13 @@ public class PasswordValidator {
     }
 
     public static boolean containsDigit(String password){
-        return true;
+        char[] chars = password.toCharArray();
+        for (int i = 0; i < chars.length; i++) {
+            if (Character.isDigit(chars[i])) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static boolean containsUpperAndLower(String password){

@@ -3,6 +3,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class PasswordValidatorTest {
 
+    //MINIMUM LENGTH TESTS
     @Test
     void hasMinLength_shouldReturnTrueForMoreThan8Characters() {
         boolean expected = true;
@@ -31,8 +32,26 @@ class PasswordValidatorTest {
         assertEquals(expected, actual);
     }
 
+    //CONTAINS DIGIT (0-9) TESTS
     @Test
-    void containsDigit() {
+    void containsDigit_shouldReturnFalseForNoDigits() {
+        boolean expected = false;
+        boolean actual = PasswordValidator.containsDigit("Qwerty");
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void containsDigit_shouldReturnTrueFor1Digit() {
+        boolean expected = true;
+        boolean actual = PasswordValidator.containsDigit("Qwerty1");
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void containsDigit_shouldReturnTrueForMoreThan1Digit() {
+        boolean expected = true;
+        boolean actual = PasswordValidator.containsDigit("Qwerty12345");
+        assertEquals(expected, actual);
     }
 
     @Test
